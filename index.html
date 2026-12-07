@@ -31,14 +31,19 @@
     html {
       scroll-behavior: smooth;
       scroll-padding-top: 90px;
+      overflow-x: hidden;
+      max-width: 100%;
     }
 
     body {
-        margin: 0;
-        background: var(--ivory);
-        color: var(--ink);
-        font-family: "DM Sans", sans-serif;
-        overflow: hidden; /* <-- Change from overflow-x: hidden */
+      margin: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      overflow: hidden;
+      overflow-x: hidden;
+      max-width: 100%;
+      position: relative;
     }
 
     body:before {
@@ -76,6 +81,7 @@
     .section {
       padding: 105px 22px;
       position: relative;
+      overflow-x: clip;
     }
 
     .wrap {
@@ -1156,7 +1162,7 @@
 
     @media (max-width: 760px) {
       .section {
-        /* padding: 78px 17px; */
+        padding: 78px 17px;
       }
 
       .topbar {
