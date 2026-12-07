@@ -439,59 +439,224 @@
     }
 
     .parchment-section {
-      background: #eee0c9;
+      background: radial-gradient(circle at 50% 30%, #f4e8d4, #e3d0b2);
       overflow: hidden;
     }
 
     .scroll-wrap {
-      max-width: 850px;
-      margin: auto;
-      perspective: 1000px;
+      max-width: 780px;
+      margin: 24px auto;
+      padding: 0 28px;
+      position: relative;
     }
 
     .scroll {
       position: relative;
-      padding: 0 36px 36px;
-      transform-origin: top center;
-      opacity: .1;
-      transform: translateY(-100px) scaleY(.08);
-      transition: transform 1.5s cubic-bezier(.2, .8, .2, 1), opacity .8s ease;
-      background: linear-gradient(90deg, #d9c39b, #f9edcf 10%, #fff5d9 50%, #f2e3bf 90%, #d4bc90);
-      border: 1px solid #b7955d;
-      box-shadow: 0 22px 45px #5e3a1c24;
+      padding: 0 48px;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(135, 88, 34, .18), transparent 65%),
+        radial-gradient(ellipse at 50% 100%, rgba(135, 88, 34, .18), transparent 65%),
+        linear-gradient(90deg,
+          #cbb082 0%,
+          #ebd8b0 6%,
+          #fbf1d8 22%,
+          #fff8e6 50%,
+          #fbf1d8 78%,
+          #ebd8b0 94%,
+          #cbb082 100%);
+      border-left: 1px solid #b59258;
+      border-right: 1px solid #b59258;
+      box-shadow:
+        0 25px 50px rgba(62, 35, 16, .22),
+        inset 0 18px 22px -12px rgba(72, 42, 14, .35),
+        inset 0 -18px 22px -12px rgba(72, 42, 14, .35);
+      /* Slower duration (3.2s) and gentler royal unroll curve */
+      transition:
+        max-height 3.2s cubic-bezier(.35, 0, .2, 1),
+        padding 3.2s cubic-bezier(.35, 0, .2, 1),
+        opacity .6s ease;
     }
 
     .scroll.visible {
+      /* Closer to actual content height (~850px) so the entire 3.2s is visible */
+      max-height: 920px;
+      padding: 54px 48px 58px;
       opacity: 1;
-      transform: translateY(0) scaleY(1);
-      animation: scrollbounce .65s .2s both;
     }
 
-    .scroll:before,
-    .scroll:after {
+    /* Inner royal gold double-frame */
+    .scroll-inner-border {
+      position: relative;
+      padding: 28px 24px;
+      border: 1.5px solid rgba(167, 124, 54, .55);
+      outline: 1px solid rgba(167, 124, 54, .25);
+      outline-offset: -6px;
+    }
+
+    /* Top & Bottom Wooden Cylinders */
+    .scroll-roller {
+      position: relative;
+      height: 22px;
+      margin: 0 -22px;
+      border-radius: 4px;
+      background: linear-gradient(180deg,
+        #4e2414 0%,
+        #8c4a27 22%,
+        #c78846 42%,
+        #6e3419 75%,
+        #36160a 100%);
+      box-shadow:
+        0 8px 16px rgba(45, 22, 10, .38),
+        inset 0 1px 1px rgba(255, 232, 179, .45);
+      z-index: 3;
+    }
+
+    /* Ornate Gold Finials (End Knobs) */
+    .scroll-roller::before,
+    .scroll-roller::after {
       content: "";
-      display: block;
-      height: 20px;
-      margin: 0 -36px 30px;
-      background: linear-gradient(#b68d50, #f5e2b6 45%, #b68d50);
-      border-radius: 50%;
-      box-shadow: 0 5px 10px #5c3b2025;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 30px;
+      border-radius: 6px;
+      background: linear-gradient(180deg,
+        #8e6524 0%,
+        #f2d58c 35%,
+        #b68938 70%,
+        #5e4012 100%);
+      border: 1px solid #6d4b18;
+      box-shadow: 0 4px 10px rgba(38, 18, 6, .4);
     }
 
-    .scroll:after {
-      margin: 30px -36px 0;
+    .scroll-roller::before {
+      left: -18px;
+      border-radius: 10px 4px 4px 10px;
+    }
+
+    .scroll-roller::after {
+      right: -18px;
+      border-radius: 4px 10px 10px 4px;
+    }
+
+    /* ==============================
+      HANGING ROPE & TASSEL SEAL
+    ============================== */
+    .scroll-rope {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: -4px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      transition: opacity .5s ease, transform .5s ease;
+    }
+
+    .scroll-rope:active {
+      cursor: grabbing;
+    }
+
+    /* Braided silk cord */
+    .rope-cord {
+      width: 6px;
+      height: 54px;
+      background: repeating-linear-gradient(
+        45deg,
+        #8c2438 0px,
+        #8c2438 4px,
+        #e2be6f 4px,
+        #e2be6f 8px
+      );
+      border-radius: 3px;
+      box-shadow: 0 4px 10px rgba(45, 22, 10, .35);
+      transition: height .15s ease-out;
+    }
+
+    /* Ornamental gold knot/ring */
+    .rope-knot {
+      width: 24px;
+      height: 24px;
+      margin-top: -3px;
+      border-radius: 50%;
+      border: 2px solid #f2d58c;
+      background: radial-gradient(circle at 35% 30%, #f2d58c, #8c6524 70%);
+      box-shadow: 0 4px 10px rgba(38, 18, 6, .4);
+      display: grid;
+      place-items: center;
+      color: #481521;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    /* Silk tassel skirt */
+    .rope-tassel {
+      width: 18px;
+      height: 34px;
+      margin-top: -2px;
+      background: linear-gradient(180deg, #9e273d 0%, #641e2c 60%, #481521 100%);
+      clip-path: polygon(22% 0%, 78% 0%, 100% 100%, 0% 100%);
+      box-shadow: 0 6px 14px rgba(38, 18, 6, .35);
+      animation: ropeSway 2.6s ease-in-out infinite alternate;
+      transform-origin: top center;
+    }
+
+    .rope-hint {
+      margin-top: 10px;
+      font-size: .72rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      font-weight: 700;
+      background: rgba(255, 250, 241, .85);
+      padding: 5px 14px;
+      border-radius: 50px;
+      border: 1px solid rgba(167, 124, 54, .45);
+      box-shadow: 0 4px 12px rgba(72, 35, 28, .1);
+    }
+
+    /* Hide rope smoothly once scroll opens */
+    .scroll-wrap.opened .scroll-rope {
+      opacity: 0;
+      transform: translateY(18px) scale(.9);
+      pointer-events: none;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    @keyframes ropeSway {
+      from { transform: rotate(-4deg); }
+      to { transform: rotate(4deg); }
+    }
+
+    /* Remove old pseudo-element ovals */
+    .scroll::before,
+    .scroll::after {
+      content: none;
     }
 
     .scroll h3 {
       text-align: center;
-      font: 500 2.4rem "Cormorant Garamond", serif;
+      font: 600 2.3rem "Cormorant Garamond", "Noto Serif Devanagari", serif;
       color: var(--maroon);
+      margin: 6px 0;
     }
 
     .scroll p {
-      font: 1.06rem/2 "Cormorant Garamond", serif;
+      font: 500 1.18rem/1.85 "Cormorant Garamond", serif;
       text-align: center;
-      color: #604b36;
+      color: #4a3523;
+      margin: 12px 0;
     }
 
     .couple-grid {
@@ -1339,6 +1504,45 @@
       .lightbox .next {
         right: 8px;
       }
+
+      .scroll-wrap {
+        padding: 0 16px;
+      }
+
+      .scroll {
+        padding: 0 20px;
+      }
+
+      .scroll.visible {
+        padding: 36px 20px 40px;
+      }
+
+      .scroll-roller {
+        height: 18px;
+        margin: 0 -14px;
+      }
+
+      .scroll-roller::before,
+      .scroll-roller::after {
+        width: 16px;
+        height: 24px;
+      }
+
+      .scroll-roller::before {
+        left: -13px;
+      }
+
+      .scroll-roller::after {
+        right: -13px;
+      }
+
+      .scroll h3 {
+        font-size: 1.95rem;
+      }
+
+      .scroll p {
+        font-size: 1.05rem;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1358,7 +1562,8 @@
 
       .scroll {
         opacity: 1;
-        transform: none;
+        max-height: none;
+        padding: 54px 48px 58px;
       }
     }
 
@@ -2178,23 +2383,37 @@
         <h2>A Royal Invitation</h2>
         <p>Presented with love, warmth and the hope that you will join us.</p>
       </div>
-      <div class="scroll-wrap">
+      
+      <div class="scroll-wrap" id="scrollWrap">
+        <div class="scroll-roller top" aria-hidden="true"></div>
         <article class="scroll" id="scroll">
-          <h3>शुभ विवाह निमंत्रण</h3>
-          <div class="ornament">❋ ✧ ❋</div>
-          <p>With immense joy and the blessings of the Almighty,</p>
-          <p><strong>kparents</strong> request the honour of your gracious presence<br>at the wedding celebration of their beloved daughter</p>
-          <h3 style="font-size:2.7rem;margin:4px 0">Kalpana Dewangan</h3>
-          <p>with</p>
-          <h3 style="font-size:2.7rem;margin:4px 0">Rupal Dewangan</h3>
-          <p>beloved son of <strong>Rparents</strong>.</p>
-          <p>As two hearts unite and two families become one,<br>your presence will make this celebration truly memorable.</p>
-          <p><strong>Sunday, 31 January 2027</strong><br>Sakti, Chhattisgarh</p>
-          <p>Venue: <strong>Test_Venue</strong><br>test_location</p>
-          <div class="ornament">With love &amp; warm regards</div>
-          <p><strong>The Dewangan Families</strong></p>
+          <div class="scroll-inner-border">
+            <h3>शुभ विवाह निमंत्रण</h3>
+            <div class="ornament">❋ ✧ ❋</div>
+            <p>With immense joy and the blessings of the Almighty,</p>
+            <p><strong>kparents</strong> request the honour of your gracious presence<br>at the wedding celebration of their beloved daughter</p>
+            <h3 style="font-size:2.6rem;margin:6px 0">Kalpana Dewangan</h3>
+            <p>with</p>
+            <h3 style="font-size:2.6rem;margin:6px 0">Rupal Dewangan</h3>
+            <p>beloved son of <strong>Rparents</strong>.</p>
+            <p>As two hearts unite and two families become one,<br>your presence will make this celebration truly memorable.</p>
+            <p><strong>Sunday, 31 January 2027</strong><br>Sakti, Chhattisgarh</p>
+            <p>Venue: <strong>Test_Venue</strong><br>test_location</p>
+            <div class="ornament">With love &amp; warm regards</div>
+            <p><strong>The Dewangan Families</strong></p>
+          </div>
         </article>
+        <div class="scroll-roller bottom" aria-hidden="true"></div>
+
+        <!-- HANGING ROPE TRIGGER -->
+        <button class="scroll-rope" id="scrollRope" aria-label="Pull or tap the rope to unroll the royal invitation">
+          <span class="rope-cord" id="ropeCord"></span>
+          <span class="rope-knot">✦</span>
+          <span class="rope-tassel"></span>
+          <span class="rope-hint">Pull or Tap Cord to Unroll</span>
+        </button>
       </div>
+      
     </div>
   </section>
 
@@ -2600,297 +2819,348 @@
     <button class="music-btn" id="musicToggle" aria-label="Toggle background music" title="Play / Pause Music">🔇</button>
 
     <script>
-    (() => {
-        const $ = (s, r = document) => r.querySelector(s);
-        const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      (() => {
+          const $ = (s, r = document) => r.querySelector(s);
+          const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        const toran = $('#toran');
-        for (let i = 0; i < 35; i++) {
-        const p = document.createElement('span');
-        p.style.animationDelay = (i % 7) * -0.4 + 's';
-        toran.appendChild(p);
-        }
+          const toran = $('#toran');
+          for (let i = 0; i < 35; i++) {
+              const p = document.createElement('span');
+              p.style.animationDelay = (i % 7) * -0.4 + 's';
+              toran.appendChild(p);
+          }
 
-        const sky = $('.sky');
-        sky.addEventListener('pointerdown', e => {
-        if (e.target.closest('a,button')) return;
-        const f = document.createElement('i');
-        f.className = 'firework';
-        f.style.left = e.clientX + 'px';
-        f.style.top = e.clientY + 'px';
-        f.style.background = '#e5bd69';
-        sky.appendChild(f);
-        setTimeout(() => f.remove(), 950);
-        });
+          const sky = $('.sky');
+          sky.addEventListener('pointerdown', e => {
+              if (e.target.closest('a,button')) return;
+              const f = document.createElement('i');
+              f.className = 'firework';
+              f.style.left = e.clientX + 'px';
+              f.style.top = e.clientY + 'px';
+              f.style.background = '#e5bd69';
+              sky.appendChild(f);
+              setTimeout(() => f.remove(), 950);
+          });
 
-        const menu = $('.menu-toggle');
-        const links = $('.navlinks');
+          const menu = $('.menu-toggle');
+          const links = $('.navlinks');
 
-        menu.addEventListener('click', () => {
-        const on = links.classList.toggle('show');
-        menu.setAttribute('aria-expanded', on ? 'true' : 'false');
-        });
+          menu.addEventListener('click', () => {
+              const on = links.classList.toggle('show');
+              menu.setAttribute('aria-expanded', on ? 'true' : 'false');
+          });
 
-        $$('.navlinks a').forEach(a => a.addEventListener('click', () => {
-        links.classList.remove('show');
-        menu.setAttribute('aria-expanded', 'false');
-        }));
+          $$('.navlinks a').forEach(a => a.addEventListener('click', () => {
+              links.classList.remove('show');
+              menu.setAttribute('aria-expanded', 'false');
+          }));
 
-        if (!reduced) {
-        let last = 0;
-        function petals(now) {
-            if (now - last > 850) {
-            last = now;
-            const p = document.createElement('i');
-            p.className = 'petal';
-            p.style.left = Math.random() * 100 + 'vw';
-            p.style.animationDuration = (8 + Math.random() * 6) + 's';
-            p.style.opacity = (0.25 + Math.random() * 0.4);
-            document.body.appendChild(p);
-            setTimeout(() => p.remove(), 15000);
-            }
-            requestAnimationFrame(petals);
-        }
-        requestAnimationFrame(petals);
-        }
+          if (!reduced) {
+              let last = 0;
+              function petals(now) {
+                  if (now - last > 850) {
+                      last = now;
+                      const p = document.createElement('i');
+                      p.className = 'petal';
+                      p.style.left = Math.random() * 85 + 'vw';
+                      p.style.animationDuration = (8 + Math.random() * 6) + 's';
+                      p.style.opacity = (0.25 + Math.random() * 0.4);
+                      document.body.appendChild(p);
+                      setTimeout(() => p.remove(), 15000);
+                  }
+                  requestAnimationFrame(petals);
+              }
+              requestAnimationFrame(petals);
+          }
 
-        const revealObserver = new IntersectionObserver(entries => entries.forEach(e => {
-        if (e.isIntersecting) {
-            e.target.classList.add('in');
-            if (e.target.id === 'scroll') e.target.classList.add('visible');
-            revealObserver.unobserve(e.target);
-        }
-        }), { threshold: 0.12 });
+          const revealObserver = new IntersectionObserver(entries => entries.forEach(e => {
+              if (e.isIntersecting) {
+                  e.target.classList.add('in');
+                  revealObserver.unobserve(e.target);
+              }
+          }), { threshold: 0.12 });
 
-        $$('.reveal,#scroll').forEach(el => revealObserver.observe(el));
+          $$('.reveal').forEach(el => revealObserver.observe(el));
 
-        const dateTiles = $$('.date-tile');
-        const tileObserver = new IntersectionObserver(entries => entries.forEach(e => {
-        if (e.isIntersecting) {
-            dateTiles.forEach((t, i) => setTimeout(() => t.classList.add('flipped'), i * 180));
-            tileObserver.disconnect();
-        }
-        }), { threshold: 0.4 });
+          // Hanging Rope & Scroll Unroll Logic
+          const scrollWrap = $('#scrollWrap');
+          const scrollArticle = $('#scroll');
+          const scrollRope = $('#scrollRope');
+          const ropeCord = $('#ropeCord');
+          let scrollOpened = false;
+          let pullStartY = 0;
+          let isPulling = false;
 
-        tileObserver.observe($('.date-tiles'));
+          function unrollRoyalScroll() {
+              if (scrollOpened) return;
+              scrollOpened = true;
+              if (scrollWrap) scrollWrap.classList.add('opened');
+              if (scrollArticle) scrollArticle.classList.add('visible');
+          }
 
-        const target = new Date('2027-01-31T00:00:00+05:30').getTime();
+          if (scrollRope) {
+              scrollRope.addEventListener('pointerdown', e => {
+                  if (scrollOpened) return;
+                  isPulling = true;
+                  pullStartY = e.clientY;
+                  scrollRope.setPointerCapture(e.pointerId);
+              });
 
-        function tick() {
-        let diff = target - Date.now();
-        if (diff <= 0) {
-            $('#days').textContent = '00';
-            $('#hours').textContent = '00';
-            $('#minutes').textContent = '00';
-            $('#seconds').textContent = '00';
-            $('#count-message').textContent = 'The day we have been waiting for is here!';
-            return;
-        }
-        const d = Math.floor(diff / 86400000);
-        const h = Math.floor(diff % 86400000 / 3600000);
-        const m = Math.floor(diff % 3600000 / 60000);
-        const s = Math.floor(diff % 60000 / 1000);
+              scrollRope.addEventListener('pointermove', e => {
+                  if (!isPulling || scrollOpened) return;
+                  const pullDistance = Math.max(0, Math.min(45, e.clientY - pullStartY));
+                  if (ropeCord) ropeCord.style.height = (54 + pullDistance) + 'px';
+                  if (pullDistance >= 28) {
+                      isPulling = false;
+                      unrollRoyalScroll();
+                  }
+              });
 
-        $('#days').textContent = d;
-        $('#hours').textContent = String(h).padStart(2, '0');
-        $('#minutes').textContent = String(m).padStart(2, '0');
-        $('#seconds').textContent = String(s).padStart(2, '0');
-        }
+              scrollRope.addEventListener('pointerup', e => {
+                  if (!isPulling) return;
+                  isPulling = false;
+                  if (ropeCord) ropeCord.style.height = '54px';
+                  if (Math.abs(e.clientY - pullStartY) < 10) {
+                      unrollRoyalScroll();
+                  }
+              });
 
-        tick();
-        setInterval(tick, 1000);
+              scrollRope.addEventListener('keydown', e => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      unrollRoyalScroll();
+                  }
+              });
+          }
 
-        const map = $('#mapFrame');
-        const mapObserver = new IntersectionObserver(entries => entries.forEach(e => {
-        if (e.isIntersecting && !map.dataset.loaded) {
-            const iframe = document.createElement('iframe');
-            iframe.loading = 'lazy';
-            iframe.title = 'Map showing Test_Venue in Sakti, Chhattisgarh';
-            iframe.src = map.dataset.map;
-            iframe.referrerPolicy = 'no-referrer-when-downgrade';
-            map.replaceChildren(iframe);
-            map.dataset.loaded = 'true';
-            mapObserver.disconnect();
-        }
-        }), { rootMargin: '150px' });
+          const dateTiles = $$('.date-tile');
+          const tileObserver = new IntersectionObserver(entries => entries.forEach(e => {
+              if (e.isIntersecting) {
+                  dateTiles.forEach((t, i) => setTimeout(() => t.classList.add('flipped'), i * 180));
+                  tileObserver.disconnect();
+              }
+          }), { threshold: 0.4 });
 
-        mapObserver.observe(map);
+          tileObserver.observe($('.date-tiles'));
 
-        const track = $('#functionTrack');
-        const cards = $$('.function-card', track);
-        const dots = $('#functionDots');
-        let current = 0;
+          const target = new Date('2027-01-31T00:00:00+05:30').getTime();
 
-        cards.forEach((c, i) => {
-        c.style.setProperty('--accent', ['#c08b37', '#d3a34e', '#71916c', '#9c5972', '#b86d37', '#a64d45', '#b18a43'][i]);
-        const b = document.createElement('button');
-        b.setAttribute('aria-label', 'Go to function ' + (i + 1));
-        b.addEventListener('click', () => go(i));
-        dots.appendChild(b);
-        });
+          function tick() {
+              let diff = target - Date.now();
+              if (diff <= 0) {
+                  $('#days').textContent = '00';
+                  $('#hours').textContent = '00';
+                  $('#minutes').textContent = '00';
+                  $('#seconds').textContent = '00';
+                  $('#count-message').textContent = 'The day we have been waiting for is here!';
+                  return;
+              }
+              const d = Math.floor(diff / 86400000);
+              const h = Math.floor(diff % 86400000 / 3600000);
+              const m = Math.floor(diff % 3600000 / 60000);
+              const s = Math.floor(diff % 60000 / 1000);
 
-        function go(i) {
-        current = (i + cards.length) % cards.length;
-        cards[current].scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
-        update();
-        }
+              $('#days').textContent = d;
+              $('#hours').textContent = String(h).padStart(2, '0');
+              $('#minutes').textContent = String(m).padStart(2, '0');
+              $('#seconds').textContent = String(s).padStart(2, '0');
+          }
 
-        function update() {
-        cards.forEach((c, i) => c.classList.toggle('active', i === current));
-        $$('button', dots).forEach((b, i) => b.setAttribute('aria-current', i === current ? 'true' : 'false'));
-        }
+          tick();
+          setInterval(tick, 1000);
 
-        $('#prevFn').addEventListener('click', () => go(current - 1));
-        $('#nextFn').addEventListener('click', () => go(current + 1));
+          const map = $('#mapFrame');
+          const mapObserver = new IntersectionObserver(entries => entries.forEach(e => {
+              if (e.isIntersecting && !map.dataset.loaded) {
+                  const iframe = document.createElement('iframe');
+                  iframe.loading = 'lazy';
+                  iframe.title = 'Map showing Test_Venue in Sakti, Chhattisgarh';
+                  iframe.src = map.dataset.map;
+                  iframe.referrerPolicy = 'no-referrer-when-downgrade';
+                  map.replaceChildren(iframe);
+                  map.dataset.loaded = 'true';
+                  mapObserver.disconnect();
+              }
+          }), { rootMargin: '150px' });
 
-        let scrollTimer;
-        track.addEventListener('scroll', () => {
-        clearTimeout(scrollTimer);
-        scrollTimer = setTimeout(() => {
-            const center = track.scrollLeft + track.clientWidth / 2;
-            let best = 0;
-            let dist = Infinity;
-            cards.forEach((c, i) => {
-            const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - center);
-            if (d < dist) {
-                dist = d;
-                best = i;
-            }
-            });
-            current = best;
-            update();
-        }, 90);
-        });
+          mapObserver.observe(map);
 
-        update();
+          const track = $('#functionTrack');
+          const cards = $$('.function-card', track);
+          const dots = $('#functionDots');
+          let current = 0;
 
-        let startX = 0;
-        track.addEventListener('touchstart', e => startX = e.touches[0].clientX, { passive: true });
-        track.addEventListener('touchend', e => {
-        if (Math.abs(e.changedTouches[0].clientX - startX) > 50) {
-            go(current + (e.changedTouches[0].clientX < startX ? 1 : -1));
-        }
-        }, { passive: true });
+          cards.forEach((c, i) => {
+              c.style.setProperty('--accent', ['#c08b37', '#d3a34e', '#71916c', '#9c5972', '#b86d37', '#a64d45', '#b18a43'][i]);
+              const b = document.createElement('button');
+              b.setAttribute('aria-label', 'Go to function ' + (i + 1));
+              b.addEventListener('click', () => go(i));
+              dots.appendChild(b);
+          });
 
-        if (!reduced) {
-        setInterval(() => {
-            if (document.visibilityState === 'visible' && $('#functions').getBoundingClientRect().top < innerHeight && $('#functions').getBoundingClientRect().bottom > 0) {
-            go(current + 1);
-            }
-        }, 6500);
-        }
+          function go(i) {
+              current = (i + cards.length) % cards.length;
+              cards[current].scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+              update();
+          }
 
-        const gallery = $$('#galleryGrid .gallery-item');
-        const lightbox = $('#lightbox');
-        const content = $('#lightboxContent');
-        let photo = 0;
+          function update() {
+              cards.forEach((c, i) => c.classList.toggle('active', i === current));
+              $$('button', dots).forEach((b, i) => b.setAttribute('aria-current', i === current ? 'true' : 'false'));
+          }
 
-        function showPhoto(i) {
-        photo = (i + gallery.length) % gallery.length;
-        content.className = 'lightbox-content ph' + (photo % 6 + 1);
-        }
+          $('#prevFn').addEventListener('click', () => go(current - 1));
+          $('#nextFn').addEventListener('click', () => go(current + 1));
 
-        function close() {
-        lightbox.classList.remove('open');
-        }
+          let scrollTimer;
+          track.addEventListener('scroll', () => {
+              clearTimeout(scrollTimer);
+              scrollTimer = setTimeout(() => {
+                  const center = track.scrollLeft + track.clientWidth / 2;
+                  let best = 0;
+                  let dist = Infinity;
+                  cards.forEach((c, i) => {
+                      const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - center);
+                      if (d < dist) {
+                          dist = d;
+                          best = i;
+                      }
+                  });
+                  current = best;
+                  update();
+              }, 90);
+          });
 
-        gallery.forEach((b, i) => b.addEventListener('click', () => {
-        showPhoto(i);
-        lightbox.classList.add('open');
-        }));
+          update();
 
-        $('#closeLightbox').addEventListener('click', close);
-        $('#prevPhoto').addEventListener('click', () => showPhoto(photo - 1));
-        $('#nextPhoto').addEventListener('click', () => showPhoto(photo + 1));
+          let startX = 0;
+          track.addEventListener('touchstart', e => startX = e.touches[0].clientX, { passive: true });
+          track.addEventListener('touchend', e => {
+              if (Math.abs(e.changedTouches[0].clientX - startX) > 50) {
+                  go(current + (e.changedTouches[0].clientX < startX ? 1 : -1));
+              }
+          }, { passive: true });
 
-        lightbox.addEventListener('click', e => {
-        if (e.target === lightbox) close();
-        });
+          if (!reduced) {
+              setInterval(() => {
+                  if (document.visibilityState === 'visible' && $('#functions').getBoundingClientRect().top < innerHeight && $('#functions').getBoundingClientRect().bottom > 0) {
+                      go(current + 1);
+                  }
+              }, 6500);
+          }
 
-        document.addEventListener('keydown', e => {
-        if (!lightbox.classList.contains('open')) return;
-        if (e.key === 'Escape') close();
-        if (e.key === 'ArrowLeft') showPhoto(photo - 1);
-        if (e.key === 'ArrowRight') showPhoto(photo + 1);
-        });
+          const gallery = $$('#galleryGrid .gallery-item');
+          const lightbox = $('#lightbox');
+          const content = $('#lightboxContent');
+          let photo = 0;
 
-        let touchX = 0;
-        lightbox.addEventListener('touchstart', e => touchX = e.touches[0].clientX, { passive: true });
-        lightbox.addEventListener('touchend', e => {
-        const dx = e.changedTouches[0].clientX - touchX;
-        if (Math.abs(dx) > 45) {
-            showPhoto(photo + (dx < 0 ? 1 : -1));
-        }
-        }, { passive: true });
+          function showPhoto(i) {
+              photo = (i + gallery.length) % gallery.length;
+              content.className = 'lightbox-content ph' + (photo % 6 + 1);
+          }
 
-        document.documentElement.classList.add('js');
+          function close() {
+              lightbox.classList.remove('open');
+          }
 
-        // Background Music Setup
-        const bgMusic = document.getElementById("bgMusic");
-        const musicToggle = document.getElementById("musicToggle");
-        if (bgMusic) bgMusic.volume = 0.5;
+          gallery.forEach((b, i) => b.addEventListener('click', () => {
+              showPhoto(i);
+              lightbox.classList.add('open');
+          }));
 
-        if (musicToggle && bgMusic) {
-        musicToggle.addEventListener("click", () => {
-            if (bgMusic.paused) {
-            bgMusic.play();
-            musicToggle.textContent = "🔊";
-            } else {
-            bgMusic.pause();
-            musicToggle.textContent = "🔇";
-            }
-        });
-        }
+          $('#closeLightbox').addEventListener('click', close);
+          $('#prevPhoto').addEventListener('click', () => showPhoto(photo - 1));
+          $('#nextPhoto').addEventListener('click', () => showPhoto(photo + 1));
 
-        // Door Opening Logic
-        const doorOverlay = document.getElementById("doors");
-        const openButton = document.getElementById("openDoors");
-        let isOpening = false;
+          lightbox.addEventListener('click', e => {
+              if (e.target === lightbox) close();
+          });
 
-        function openWeddingInvitation() {
-        if (isOpening) return;
-        isOpening = true;
-        openButton.disabled = true;
+          document.addEventListener('keydown', e => {
+              if (!lightbox.classList.contains('open')) return;
+              if (e.key === 'Escape') close();
+              if (e.key === 'ArrowLeft') showPhoto(photo - 1);
+              if (e.key === 'ArrowRight') showPhoto(photo + 1);
+          });
 
-        // Start opening both doors
-        doorOverlay.classList.add("open");
+          let touchX = 0;
+          lightbox.addEventListener('touchstart', e => touchX = e.touches[0].clientX, { passive: true });
+          lightbox.addEventListener('touchend', e => {
+              const dx = e.changedTouches[0].clientX - touchX;
+              if (Math.abs(dx) > 45) {
+                  showPhoto(photo + (dx < 0 ? 1 : -1));
+              }
+          }, { passive: true });
 
-        // Play music on user interaction
-        if (bgMusic) {
-            bgMusic.play().then(() => {
-            if (musicToggle) musicToggle.textContent = "🔊";
-            }).catch(() => {
-            if (musicToggle) musicToggle.textContent = "🔇";
-            });
-        }
+          document.documentElement.classList.add('js');
 
-        // Trigger the hero section entrance animation
-        document.body.classList.add("go");
+          // Background Music Setup
+          const bgMusic = document.getElementById("bgMusic");
+          const musicToggle = document.getElementById("musicToggle");
+          if (bgMusic) bgMusic.volume = 0.5;
 
-        // Remove door overlay and unlock scrolling after animation
-        setTimeout(function () {
-            doorOverlay.remove();
-            document.body.style.overflow = "auto";
-            document.body.style.overflowX = "hidden";
-        }, 2100);
-        }
+          if (musicToggle && bgMusic) {
+              musicToggle.addEventListener("click", () => {
+                  if (bgMusic.paused) {
+                      bgMusic.play();
+                      musicToggle.textContent = "🔊";
+                  } else {
+                      bgMusic.pause();
+                      musicToggle.textContent = "🔇";
+                  }
+              });
+          }
 
-        if (openButton) {
-        openButton.addEventListener("click", openWeddingInvitation);
-        openButton.addEventListener("keydown", e => {
-            if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            openWeddingInvitation();
-            }
-        });
-        }
+          // Door Opening Logic
+          const doorOverlay = document.getElementById("doors");
+          const openButton = document.getElementById("openDoors");
+          let isOpening = false;
 
-        const bar = document.getElementById('progress');
-        addEventListener('scroll', () => {
-        bar.style.transform = 'scaleX(' + (scrollY / (document.documentElement.scrollHeight - innerHeight || 1)) + ')';
-        }, { passive: true });
-    })();
-    </script>
+          function openWeddingInvitation() {
+              if (isOpening) return;
+              isOpening = true;
+              openButton.disabled = true;
+
+              // Start opening both doors
+              doorOverlay.classList.add("open");
+
+              // Play music on user interaction
+              if (bgMusic) {
+                  bgMusic.play().then(() => {
+                      if (musicToggle) musicToggle.textContent = "🔊";
+                  }).catch(() => {
+                      if (musicToggle) musicToggle.textContent = "🔇";
+                  });
+              }
+
+              // Trigger the hero section entrance animation
+              document.body.classList.add("go");
+
+              // Remove door overlay and unlock scrolling after animation
+              setTimeout(function () {
+                  doorOverlay.remove();
+                  document.body.style.overflow = "auto";
+                  document.body.style.overflowX = "hidden";
+              }, 2100);
+          }
+
+          if (openButton) {
+              openButton.addEventListener("click", openWeddingInvitation);
+              openButton.addEventListener("keydown", e => {
+                  if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      openWeddingInvitation();
+                  }
+              });
+          }
+
+          const bar = document.getElementById('progress');
+          addEventListener('scroll', () => {
+              bar.style.transform = 'scaleX(' + (scrollY / (document.documentElement.scrollHeight - innerHeight || 1)) + ')';
+          }, { passive: true });
+      })();
+    </script> 
+
 </body>
 </html>
