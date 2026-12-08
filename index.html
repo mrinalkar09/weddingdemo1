@@ -4,11 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f0e4">
+  <meta property="og:title" content="Kalpana & Rupal — Shubh Vivah">
+  <meta property="og:description" content="You are invited. 31 January 2027, Sakti, Chhattisgarh.">
+  <meta property="og:type" content="website">
   <title>Kalpana & Rupal — Shubh Vivah</title>
   <meta name="description" content="A royal wedding invitation celebrating the union of Kalpana and Rupal, 31 January 2027, Sakti, Chhattisgarh.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Playfair+Display:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --ivory: #f8f2e8;
@@ -2305,10 +2308,124 @@
         background: #fff8ed;
     }
 
+  
+    /* =====================================================================
+       POLISH LAYER - house rules (follow these for every future change)
+       1. All additions live in this block, below the original CSS. Never edit above it.
+       2. Colours and easings come from tokens (--gold, --maroon, --ease-*).
+       3. Animate only transform and opacity. Never rotate small SVGs (it blurs them).
+       4. Never restyle bare tags (span, i) inside a component: use a class or <b>.
+       5. Every animation gets its reduced-motion rule in the ONE block at the bottom.
+       6. Mobile overrides live in the ONE @media (max-width: 760px) block at the bottom.
+       ===================================================================== */
+    :root { --ease-out: cubic-bezier(.2, .8, .2, 1); --ease-spring: cubic-bezier(.3, 1.35, .45, 1); }
+
+    /* 1. Elephants: walk in, then bob */
+    .elephant { width: clamp(7.5rem, 18vw, 13.5rem); font-size: 0; filter: none; opacity: 0; animation: none; }
+    .elephant svg { width: 100%; height: auto; display: block; }
+    .elephant.left  { --from: -60vw; }
+    .elephant.right { --from: 60vw; }
+    body.go .elephant { animation: eleEnter 2.8s var(--ease-out) 1.1s both; }
+    body.go .elephant svg { animation: eleBob 3.2s ease-in-out 4s infinite alternate; }
+    body.go .elephant.right svg { animation-delay: 5.2s; }
+    @keyframes eleEnter { from { translate: var(--from) 0; opacity: 0; } 15% { opacity: 1; } to { translate: 0 0; opacity: 1; } }
+    @keyframes eleBob { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+
+    /* 2. Hero names and ampersand */
+    .hero h1 .w { display: inline-block; white-space: nowrap; font-weight: inherit; }
+    .hero h1 .ltr { display: inline-block; font-style: normal; opacity: 0; transform: translateY(.5em); filter: blur(6px); }
+    body.go .hero h1 .ltr { animation: ltrIn .9s var(--ease-out) both; animation-delay: calc(1.4s + var(--i) * .07s); }
+    @keyframes ltrIn { to { opacity: 1; transform: none; filter: none; } }
+    .hero h1 > span, .closing-names span { font-family: "Playfair Display", Georgia, serif; font-style: normal; font-weight: 500; }
+    .hero h1 > span { display: flex; align-items: center; justify-content: center; gap: .5em; font-size: .62em; line-height: 1; }
+    .hero h1 > span::before, .hero h1 > span::after { content: ""; width: clamp(34px, 7vw, 80px); height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+    .hero h1 > span::after { transform: scaleX(-1); }
+    body.go .hero h1 > span { animation: ampPop 1.3s var(--ease-spring) 2.1s both; }
+    @keyframes ampPop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
+
+    /* 3. Garlands (3 strings per corner) */
+    .garlands { position: absolute; inset: 0 0 auto 0; height: 0; z-index: 1; pointer-events: none; }
+    .garlands i { position: absolute; top: 0; width: 22px; height: var(--h); transform-origin: 50% 0; opacity: 0;
+      background: radial-gradient(circle at 50% 50%, #ffd45a 0 22%, #f6a21a 24% 52%, #c4660c 54% 62%, transparent 64%) 0 0 / 22px 22px repeat-y; filter: drop-shadow(0 3px 3px #7b2a0d44); }
+    .garlands i::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: #8c3d24; z-index: -1; }
+    .garlands i::after { content: ""; position: absolute; left: 50%; bottom: -16px; width: 12px; height: 18px; margin-left: -6px; background: linear-gradient(#a73040, #641e2c); border-radius: 3px 3px 50% 50%; box-shadow: 0 0 0 2px #e6c77e; }
+    body.go .garlands i { animation: garlandDrop 1.6s var(--ease-spring) calc(.9s + var(--d) * .14s) both, garlandSway 4.5s ease-in-out calc(2.6s + var(--d) * .3s) infinite alternate; }
+    @keyframes garlandDrop { from { opacity: 0; transform: translateY(-110%); } to { opacity: 1; transform: none; } }
+    @keyframes garlandSway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+
+    /* 4. Doors and seal */
+    .door img { filter: contrast(1.04) saturate(1.08); }
+    .seal { width: 132px; height: 132px; text-align: center; }
+    .seal small { font-size: 9px; letter-spacing: 1.5px; line-height: 1.35; margin-top: 5px; max-width: 78%; }
+    .seal::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 1px solid #e6c77e; animation: sealPulse 2.4s ease-out infinite; pointer-events: none; }
+    @keyframes sealPulse { from { transform: scale(.92); opacity: .9; } to { transform: scale(1.35); opacity: 0; } }
+    .door-invite { font-size: 21px; text-shadow: 0 2px 10px #000c, 0 0 3px #000a; }
+
+    /* 5. Countdown reels (digits are <b>, so the label rule .count-box span never touches them) */
+    .count-box strong { display: inline-flex; justify-content: center; font-variant-numeric: tabular-nums; }
+    .dg { display: inline-block; height: 1.15em; overflow: hidden; font: inherit; letter-spacing: 0; text-transform: none;
+      -webkit-mask-image: linear-gradient(#0000, #000 22%, #000 78%, #0000); mask-image: linear-gradient(#0000, #000 22%, #000 78%, #0000); }
+    .dgr { display: block; font: inherit; letter-spacing: 0; text-transform: none; transition: transform .6s cubic-bezier(.3, .9, .25, 1); }
+    .dgr i { display: block; height: 1.15em; line-height: 1.15; font-style: normal; }
+
+    /* 6. Sound button: SVG icon, truly centred */
+    .music-btn { padding: 0; line-height: 0; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); }
+    .music-btn svg { width: 22px; height: 22px; display: block; }
+    .music-btn .waves { display: none; }
+    .music-btn .mute { display: block; }
+    .music-btn.on .waves { display: block; }
+    .music-btn.on .mute { display: none; }
+
+    /* 7. Usability */
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+    .navlinks a { padding: 10px 4px; font-size: .8rem; }
+
+    /* ---- ONE mobile block ---- */
+    @media (max-width: 760px) {
+      .hero { padding-bottom: 110px; }
+      .elephant { width: 4.8rem; bottom: 9.5%; }
+      .garlands i { width: 16px; background-size: 16px 16px; max-height: 16vh; }
+      .garlands i:nth-child(3n+2), .garlands i:nth-child(3n) { display: none; }
+      .garlands i[style*="left"] { left: 1% !important; } .garlands i[style*="right"] { right: 1% !important; }
+      .seal { width: 104px; height: 104px; font-size: 32px; }
+      .seal small { font-size: 7.5px; letter-spacing: 1px; }
+      .door-invite { font-size: 15px; }
+    }
+
+    /* ---- ONE reduced-motion block ---- */
+    @media (prefers-reduced-motion: reduce) {
+      .elephant { animation-delay: 0s !important; opacity: 1; translate: 0 0; }
+      .hero h1 .ltr { opacity: 1; transform: none; filter: none; animation: none !important; }
+      .garlands i { opacity: 1; animation: none !important; }
+      .seal::before { animation: none; opacity: 0; }
+      .dgr { transition: none !important; }
+    }
   </style>
 </head>
 <body>
 
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="eGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6c57a"/><stop offset="1" stop-color="#a77c36"/></linearGradient>
+    <symbol id="ele" viewBox="0 0 230 170">
+      <rect x="56" y="108" width="20" height="50" rx="9" fill="#c4a97f"/><rect x="132" y="108" width="20" height="50" rx="9" fill="#c4a97f"/>
+      <rect x="86" y="112" width="20" height="46" rx="9" fill="#d4bb94"/><rect x="156" y="112" width="20" height="46" rx="9" fill="#d4bb94"/>
+      <g fill="url(#eGold)"><rect x="56" y="146" width="20" height="6" rx="3"/><rect x="132" y="146" width="20" height="6" rx="3"/><rect x="86" y="146" width="20" height="6" rx="3"/><rect x="156" y="146" width="20" height="6" rx="3"/></g>
+      <path d="M52 92 Q40 100 42 124" stroke="#b39468" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="110" cy="92" rx="66" ry="42" fill="#d4bb94"/>
+      <path d="M192 84 C218 88 224 58 210 42" stroke="#d4bb94" stroke-width="15" fill="none" stroke-linecap="round"/>
+      <circle cx="178" cy="84" r="30" fill="#d4bb94"/>
+      <ellipse cx="160" cy="86" rx="13" ry="23" fill="#bfa27a"/>
+      <path d="M196 98 Q214 100 218 84" stroke="#fffaf1" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="187" cy="76" r="2.8" fill="#382b27"/>
+      <path d="M170 60 L178 50 L186 60 L178 70 Z" fill="#641e2c" stroke="url(#eGold)" stroke-width="2"/>
+      <path d="M56 70 Q108 46 160 70 L164 104 Q108 84 52 104 Z" fill="#641e2c" stroke="url(#eGold)" stroke-width="3"/>
+      <path d="M62 82 Q108 62 154 82" stroke="url(#eGold)" stroke-width="2.5" fill="none" stroke-dasharray="2 6" stroke-linecap="round"/>
+      <g fill="url(#eGold)"><circle cx="70" cy="104" r="3"/><circle cx="88" cy="100" r="3"/><circle cx="108" cy="98" r="3"/><circle cx="128" cy="100" r="3"/><circle cx="148" cy="104" r="3"/></g>
+      <rect x="82" y="46" width="60" height="22" rx="5" fill="url(#eGold)"/>
+      <path d="M86 46 Q112 14 138 46 Z" fill="#481521" stroke="url(#eGold)" stroke-width="2.5"/>
+      <circle cx="112" cy="20" r="4" fill="url(#eGold)"/>
+      <rect x="92" y="52" width="40" height="10" rx="3" fill="#641e2c"/>
+    </symbol></defs></svg>
   <div class="progress" id="progress"></div>
 
   <nav class="topbar" aria-label="Main navigation">
@@ -2328,6 +2445,7 @@
 
   <header class="hero" id="home">
     <div class="toran" aria-hidden="true" id="toran"></div>
+    <div class="garlands" aria-hidden="true"><i style="left:1.2%;--h:26vh;--d:0"></i><i style="left:3.8%;--h:36vh;--d:1"></i><i style="left:6.4%;--h:20vh;--d:2"></i><i style="right:1.2%;--h:32vh;--d:1"></i><i style="right:3.8%;--h:22vh;--d:0"></i><i style="right:6.4%;--h:34vh;--d:2"></i></div>
     <div class="mandala" aria-hidden="true"></div>
     <div class="sky" aria-label="Tap the sky for a little celebration"></div>
     <div class="hero-inner">
@@ -2340,8 +2458,8 @@
       <div class="hero-rule"></div>
       <div class="hero-note">Two hearts, one beautiful beginning.</div>
     </div>
-    <div class="elephant left" aria-hidden="true">🐘</div>
-    <div class="elephant right" aria-hidden="true">🐘</div>
+    <div class="elephant left" aria-hidden="true"><svg viewBox="0 0 230 170" role="presentation"><use href="#ele"/></svg></div>
+    <div class="elephant right" aria-hidden="true"><svg viewBox="0 0 230 170" role="presentation"><use href="#ele"/></svg></div>
     <div class="tap-hint">Tap anywhere in the sky for a sparkle</div>
   </header>
 
@@ -2799,10 +2917,10 @@
   <!-- DOUBLE DOOR SCREEN -->
     <div class="doors" id="doors" aria-label="Opening invitation">
         <div class="door left">
-            <img src="door-left.png" alt="Left side of wedding entrance">
+            <img src="door-left.webp" alt="Left side of wedding entrance">
         </div>
         <div class="door right">
-            <img src="door-right.png" alt="Right side of wedding entrance">
+            <img src="door-right.webp" alt="Right side of wedding entrance">
         </div>
         <button class="seal" id="openDoors" aria-label="Open wedding invitation">
             K
@@ -2815,8 +2933,8 @@
 
 
     <!-- BACKGROUND MUSIC -->
-    <audio id="bgMusic" src="/kudmayi.mp3" loop preload="auto"></audio>
-    <button class="music-btn" id="musicToggle" aria-label="Toggle background music" title="Play / Pause Music">🔇</button>
+    <audio id="bgMusic" src="kudmayi.mp3" loop preload="auto"></audio>
+    <button class="music-btn" id="musicToggle" aria-label="Toggle background music" title="Play / Pause Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><g class="waves" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 9.5a4 4 0 0 1 0 5"/><path d="M18.5 7a7.5 7.5 0 0 1 0 10"/></g><path class="mute" d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 
     <script>
       (() => {
@@ -2946,29 +3064,51 @@
 
           const target = new Date('2027-01-31T00:00:00+05:30').getTime();
 
+          // Rolling-reel countdown: digits are built once, then only slide when their value changes
+          function setNum(el, n, minLen) {
+              const str = String(n).padStart(minLen, '0');
+              if (el._str === str) return;                       // nothing changed -> touch nothing
+              if (!el._slots || el._slots.length !== str.length) {
+                  el.textContent = '';
+                  el._slots = [...str].map(() => {
+                      const win = document.createElement('b'); win.className = 'dg'; win.setAttribute('aria-hidden', 'true');
+                      const reel = document.createElement('b'); reel.className = 'dgr';
+                      reel.innerHTML = [9,0,1,2,3,4,5,6,7,8,9].map(d => '<i>' + d + '</i>').join('');
+                      win.appendChild(reel); el.appendChild(win);
+                      return { reel, v: null };
+                  });
+                  el._str = null;
+              }
+              el.setAttribute('aria-label', str);
+              [...str].forEach((ch, i) => {
+                  const slot = el._slots[i], v = +ch, reel = slot.reel;
+                  if (slot.v === v) return;
+                  const pos = k => reel.style.transform = 'translateY(' + (-k * 1.15) + 'em)';
+                  if (slot.v === null) { reel.style.transition = 'none'; pos(v + 1); }
+                  else if (slot.v === 0 && v === 9) {              // wrap: roll up to the spare 9, then silently jump to the real one
+                      reel.style.transition = ''; pos(0);
+                      setTimeout(() => { reel.style.transition = 'none'; pos(10); }, 650);
+                  } else { reel.style.transition = ''; pos(v + 1); }
+                  slot.v = v;
+              });
+              el._str = str;
+          }
+
           function tick() {
-              let diff = target - Date.now();
+              const diff = target - Date.now();
               if (diff <= 0) {
-                  $('#days').textContent = '00';
-                  $('#hours').textContent = '00';
-                  $('#minutes').textContent = '00';
-                  $('#seconds').textContent = '00';
+                  ['days','hours','minutes','seconds'].forEach(id => setNum($('#' + id), 0, 2));
                   $('#count-message').textContent = 'The day we have been waiting for is here!';
                   return;
               }
-              const d = Math.floor(diff / 86400000);
-              const h = Math.floor(diff % 86400000 / 3600000);
-              const m = Math.floor(diff % 3600000 / 60000);
-              const s = Math.floor(diff % 60000 / 1000);
-
-              $('#days').textContent = d;
-              $('#hours').textContent = String(h).padStart(2, '0');
-              $('#minutes').textContent = String(m).padStart(2, '0');
-              $('#seconds').textContent = String(s).padStart(2, '0');
+              setNum($('#days'), Math.floor(diff / 86400000), 2);
+              setNum($('#hours'), Math.floor(diff % 86400000 / 3600000), 2);
+              setNum($('#minutes'), Math.floor(diff % 3600000 / 60000), 2);
+              setNum($('#seconds'), Math.floor(diff % 60000 / 1000), 2);
+              setTimeout(tick, (diff % 1000) + 20);               // land right on the next second
           }
 
           tick();
-          setInterval(tick, 1000);
 
           const map = $('#mapFrame');
           const mapObserver = new IntersectionObserver(entries => entries.forEach(e => {
@@ -3104,10 +3244,10 @@
               musicToggle.addEventListener("click", () => {
                   if (bgMusic.paused) {
                       bgMusic.play();
-                      musicToggle.textContent = "🔊";
+                      musicToggle.classList.add('on');
                   } else {
                       bgMusic.pause();
-                      musicToggle.textContent = "🔇";
+                      musicToggle.classList.remove('on');
                   }
               });
           }
@@ -3128,9 +3268,9 @@
               // Play music on user interaction
               if (bgMusic) {
                   bgMusic.play().then(() => {
-                      if (musicToggle) musicToggle.textContent = "🔊";
+                      if (musicToggle) musicToggle.classList.add('on');
                   }).catch(() => {
-                      if (musicToggle) musicToggle.textContent = "🔇";
+                      if (musicToggle) musicToggle.classList.remove('on');
                   });
               }
 
@@ -3154,6 +3294,32 @@
                   }
               });
           }
+
+
+          // Letter-by-letter names (works with whatever names are filled in later)
+          (function () {
+              const h = document.querySelector('.hero h1'); if (!h) return;
+              h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+              let n = 0;
+              [...h.childNodes].forEach(c => {
+                  if (c.nodeType !== 3) return;
+                  const frag = document.createDocumentFragment();
+                  c.textContent.split(/(\s+)/).forEach(w => {
+                      if (!w) return;
+                      if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(' ')); return; }
+                      const word = document.createElement('b'); word.className = 'w'; word.setAttribute('aria-hidden', 'true');
+                      [...w].forEach(ch => { const l = document.createElement('i'); l.className = 'ltr'; l.textContent = ch; l.style.setProperty('--i', n++); word.appendChild(l); });
+                      frag.appendChild(word);
+                  });
+                  c.replaceWith(frag);
+              });
+          })();
+
+          // Staggered section reveals (siblings arrive one after another)
+          document.querySelectorAll('.reveal').forEach(el => {
+              const sibs = [...el.parentElement.children].filter(x => x.classList.contains('reveal'));
+              if (sibs.length > 1) el.style.transitionDelay = Math.min(sibs.indexOf(el) * 110, 440) + 'ms';
+          });
 
           const bar = document.getElementById('progress');
           addEventListener('scroll', () => {
