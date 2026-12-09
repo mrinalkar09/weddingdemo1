@@ -3009,6 +3009,22 @@
               if (scrollArticle) scrollArticle.classList.add('visible');
           }
 
+          function closeRoyalScroll() {
+              if (!scrollOpened) return;
+              scrollOpened = false;
+
+              // Remove the open state so the parchment rolls closed smoothly
+              // and the hanging rope becomes visible and usable again.
+              if (scrollArticle) scrollArticle.classList.remove('visible');
+              if (scrollWrap) scrollWrap.classList.remove('opened');
+              if (ropeCord) ropeCord.style.height = '54px';
+          }
+
+          // Clicking anywhere on the open parchment closes it again.
+          if (scrollArticle) {
+              scrollArticle.addEventListener('click', closeRoyalScroll);
+          }
+
           if (scrollRope) {
               scrollRope.addEventListener('pointerdown', e => {
                   if (scrollOpened) return;
