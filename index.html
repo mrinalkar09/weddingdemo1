@@ -35,7 +35,12 @@
       scroll-behavior: smooth;
       scroll-padding-top: 90px;
       overflow-x: hidden;
+      overflow-y: hidden;
       max-width: 100%;
+    }
+
+    html.page-unlocked {
+      overflow-y: auto;
     }
 
     body {
@@ -47,6 +52,10 @@
       overflow-x: hidden;
       max-width: 100%;
       position: relative;
+    }
+
+    body.page-unlocked {
+      overflow: visible;
     }
 
     body:before {
@@ -2143,6 +2152,16 @@
       background: transparent;
       z-index: 99999;
       overflow: hidden;
+      transition: opacity 1.2s ease;
+    }
+
+    .gate-container.opened {
+      pointer-events: none;
+    }
+
+    .gate-container.scrolling {
+      opacity: 0;
+      pointer-events: none;
     }
 
     .gate-frame {
@@ -3229,6 +3248,31 @@
           const gate = document.getElementById("gate");
           const openGateButton = document.getElementById("openGateButton");
           let isOpening = false;
+          let pageUnlocked = false;
+
+          function unlockPageAfterGateOpens() {
+              if (pageUnlocked) return;
+              pageUnlocked = true;
+
+              // Unlock the document only after the gate panels finish opening.
+              document.documentElement.classList.add("page-unlocked");
+              document.body.classList.add("page-unlocked");
+              gate.classList.add("opened");
+
+              // Keep the decorative frame fixed in place until the visitor
+              // begins scrolling the invitation for the first time.
+              const fadeFrameOnFirstScroll = () => {
+                  if (window.scrollY <= 0) return;
+
+                  gate.classList.add("scrolling");
+                  window.removeEventListener("scroll", fadeFrameOnFirstScroll);
+
+                  // Remove the overlay only after its fade-out has completed.
+                  window.setTimeout(() => gate.remove(), 1250);
+              };
+
+              window.addEventListener("scroll", fadeFrameOnFirstScroll, { passive: true });
+          }
 
           function openGate(fromUser = false) {
               if (isOpening || !gate) return;
@@ -3249,13 +3293,9 @@
                   });
               }
 
-              // Remove the gate after its 3-second opening animation.
-              setTimeout(() => {
-                  gate.classList.add("finished");
-                  gate.remove();
-                  document.body.style.overflow = "auto";
-                  document.body.style.overflowX = "hidden";
-              }, 3100);
+              // The gate panels take 3 seconds to open. Keep page scrolling
+              // locked until that animation has fully finished.
+              window.setTimeout(unlockPageAfterGateOpens, 3100);
           }
 
           if (openGateButton) {
@@ -3263,7 +3303,7 @@
           }
 
           // Automatically begin opening after 3 seconds.
-          setTimeout(() => openGate(false), 3000);
+          window.setTimeout(() => openGate(false), 3000);
 
 
           (function () {
