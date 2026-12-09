@@ -2131,156 +2131,130 @@
     }
 
 
-    /* ==============================
-    DOOR OVERLAY
-    ============================== */
-    .doors {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    display: flex;
-    overflow: hidden;
-    z-index: 1000;
-    perspective: 1800px; 
-    transition: visibility 0s linear 2s;
+    /* New 3D opening gate */
+    .gate-container {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1800px;
+      perspective-origin: center center;
+      background: transparent;
+      z-index: 99999;
+      overflow: hidden;
     }
 
-    .doors.open {
-    visibility: hidden;
-    pointer-events: none;
-    transition-delay: 2s;
+    .gate-frame {
+      position: relative;
+      width: min(100vw, 900px);
+      height: 100vh;
+      height: 100dvh;
+      transform-style: preserve-3d;
     }
 
-    .door {
-    position: relative;
-    width: 50%;
-    height: 100%;
-    flex: 0 0 50%;
-    overflow: hidden;
-    background: #481521;
-    box-shadow: inset 0 0 0 2px #d5b56e, inset 0 0 55px #17070c;
-    transform-style: preserve-3d;
-    transition: transform 2s cubic-bezier(.77, 0, .175, 1);
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
+    .gate-frame .frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      z-index: 5;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
-    .door img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    user-select: none;
-    -webkit-user-drag: none;
-    pointer-events: none;
+    .gate {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      object-fit: fill;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition:
+        transform 3s cubic-bezier(.65, 0, .25, 1),
+        filter 3s ease;
+      will-change: transform;
+      z-index: 2;
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
     }
 
-    .door.left {
-    transform-origin: left center; 
+    .gate.left {
+      left: 0;
+      transform-origin: left center;
     }
 
-    .door.right {
-    transform-origin: right center; 
+    .gate.right {
+      right: 0;
+      transform-origin: right center;
     }
 
-    .doors.open .door.left {
-    transform: rotateY(-110deg);
+    .gate-container.open .gate.left {
+      transform: rotateY(115deg);
+      filter: brightness(.7);
     }
 
-    .doors.open .door.right {
-    transform: rotateY(110deg);
+    .gate-container.open .gate.right {
+      transform: rotateY(-115deg);
+      filter: brightness(.7);
     }
 
-    /* CENTER GOLDEN SEAL */
-    .seal {
-    position: absolute;
-    z-index: 1100;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 115px;
-    height: 115px;
-    border-radius: 50%;
-    border: 5px double #e6c77e;
-    background: radial-gradient(circle at 35% 30%, #d7b56e, #7b2637 70%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: #f5dda3;
-    font-family: "Cormorant Garamond", serif;
-    font-size: 42px;
-    font-weight: bold;
-    box-shadow: 0 8px 30px #12060a99, 0 0 30px #d7b56e55;
-    cursor: pointer;
-    transition: opacity .4s ease, transform .3s ease;
+    .open-btn {
+      position: absolute;
+      bottom: 35px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 15px;
+      border: 0;
+      outline: 0;
+      background: none;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: 5px;
+      cursor: pointer;
+      z-index: 10;
+      transition:
+        opacity .5s ease,
+        letter-spacing .5s ease;
     }
 
-    .seal:hover {
-    transform: translate(-50%, -50%) scale(1.08);
+    .open-btn:hover {
+      letter-spacing: 8px;
     }
 
-    .seal small {
-    font-family: "DM Sans", sans-serif;
-    font-size: 8px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-top: 4px;
+    .gate-container.open .open-btn {
+      opacity: 0;
+      pointer-events: none;
     }
 
-    .doors.open .seal {
-    opacity: 0;
-    pointer-events: none;
+    .gate-container.finished {
+      display: none;
     }
 
-    /* INVITATION MESSAGE */
-    .door-invite {
-    position: absolute;
-    z-index: 1100;
-    left: 50%;
-    bottom: 7%;
-    transform: translateX(-50%);
-    width: 90%;
-    color: #e8d4aa;
-    text-align: center;
-    font-family: "Cormorant Garamond", serif;
-    font-size: 19px;
-    font-style: italic;
-    letter-spacing: 1px;
-    transition: opacity .4s ease;
-    pointer-events: none;
-    }
-
-    .doors.open .door-invite {
-    opacity: 0;
-    }
-    
     @media (max-width: 760px) {
+      .gate-frame {
+        width: 100vw;
+      }
 
-        .seal {
-            width: 85px;
-            height: 85px;
-            font-size: 30px;
-        }
+      .open-btn {
+        bottom: max(25px, env(safe-area-inset-bottom));
+        font-size: 14px;
+        letter-spacing: 4px;
+      }
+    }
 
-        .seal small {
-            font-size: 6px;
-            letter-spacing: 1px;
-        }
-
-        .door {
-            border-width: 3px;
-        }
-
-        .door-invite {
-            font-size: 13px;
-            bottom: 8%;
-            width: 85%;
-        }
-
+    @media (prefers-reduced-motion: reduce) {
+      .gate,
+      .open-btn {
+        transition-duration: .01ms;
+      }
     }
 
     .music-btn {
@@ -2353,14 +2327,6 @@
     @keyframes garlandDrop { from { opacity: 0; transform: translateY(-110%); } to { opacity: 1; transform: none; } }
     @keyframes garlandSway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
 
-    /* 4. Doors and seal */
-    .door img { filter: contrast(1.04) saturate(1.08); }
-    .seal { width: 132px; height: 132px; text-align: center; }
-    .seal small { font-size: 9px; letter-spacing: 1.5px; line-height: 1.35; margin-top: 5px; max-width: 78%; }
-    .seal::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 1px solid #e6c77e; animation: sealPulse 2.4s ease-out infinite; pointer-events: none; }
-    @keyframes sealPulse { from { transform: scale(.92); opacity: .9; } to { transform: scale(1.35); opacity: 0; } }
-    .door-invite { font-size: 21px; text-shadow: 0 2px 10px #000c, 0 0 3px #000a; }
-
     /* 5. Countdown reels (digits are <b>, so the label rule .count-box span never touches them) */
     .count-box strong { display: inline-flex; justify-content: center; font-variant-numeric: tabular-nums; }
     .dg { display: inline-block; height: 1.15em; overflow: hidden; font: inherit; letter-spacing: 0; text-transform: none;
@@ -2387,9 +2353,6 @@
       .garlands i { width: 16px; background-size: 16px 16px; max-height: 16vh; }
       .garlands i:nth-child(3n+2), .garlands i:nth-child(3n) { display: none; }
       .garlands i[style*="left"] { left: 1% !important; } .garlands i[style*="right"] { right: 1% !important; }
-      .seal { width: 104px; height: 104px; font-size: 32px; }
-      .seal small { font-size: 7.5px; letter-spacing: 1px; }
-      .door-invite { font-size: 15px; }
     }
 
     /* ---- ONE reduced-motion block ---- */
@@ -2397,7 +2360,6 @@
       .elephant { animation-delay: 0s !important; opacity: 1; translate: 0 0; }
       .hero h1 .ltr { opacity: 1; transform: none; filter: none; animation: none !important; }
       .garlands i { opacity: 1; animation: none !important; }
-      .seal::before { animation: none; opacity: 0; }
       .dgr { transition: none !important; }
     }
   </style>
@@ -2914,22 +2876,33 @@
   </footer>
 
 
-  <!-- DOUBLE DOOR SCREEN -->
-    <div class="doors" id="doors" aria-label="Opening invitation">
-        <div class="door left">
-            <img src="door-left.webp" alt="Left side of wedding entrance">
-        </div>
-        <div class="door right">
-            <img src="door-right.webp" alt="Right side of wedding entrance">
-        </div>
-        <button class="seal" id="openDoors" aria-label="Open wedding invitation">
-            K
-            <small>OPEN INVITATION</small>
-        </button>
-        <div class="door-invite">
-            A celebration of love awaits beyond these doors
-        </div>
+  <!-- New 3D opening gate -->
+  <div class="gate-container" id="gate" aria-label="Wedding entrance gate">
+    <div class="gate-frame">
+      <img
+        src="/img/gate2-left.webp"
+        class="gate left"
+        alt="Left gate"
+      >
+
+      <img
+        src="/img/gate2-right.webp"
+        class="gate right"
+        alt="Right gate"
+      >
+
+      <img
+        src="/img/gate2-framee.webp"
+        class="frame"
+        alt=""
+        aria-hidden="true"
+      >
     </div>
+
+    <button class="open-btn" id="openGateButton" type="button">
+      OPEN GATE
+    </button>
+  </div>
 
 
     <!-- BACKGROUND MUSIC -->
@@ -3252,51 +3225,47 @@
               });
           }
 
-          // Door Opening Logic
-          const doorOverlay = document.getElementById("doors");
-          const openButton = document.getElementById("openDoors");
+          // New 3D gate opening logic
+          const gate = document.getElementById("gate");
+          const openGateButton = document.getElementById("openGateButton");
           let isOpening = false;
 
-          function openWeddingInvitation() {
-              if (isOpening) return;
+          function openGate(fromUser = false) {
+              if (isOpening || !gate) return;
+
               isOpening = true;
-              openButton.disabled = true;
+              gate.classList.add("open");
 
-              // Start opening both doors
-              doorOverlay.classList.add("open");
+              // Start the invitation's existing hero entrance animation.
+              document.body.classList.add("go");
 
-              // Play music on user interaction
-              if (bgMusic) {
+              // Browsers allow audio playback after a user click, not reliably
+              // after an automatic timer. Keep music available on manual opening.
+              if (fromUser && bgMusic) {
                   bgMusic.play().then(() => {
-                      if (musicToggle) musicToggle.classList.add('on');
+                      if (musicToggle) musicToggle.classList.add("on");
                   }).catch(() => {
-                      if (musicToggle) musicToggle.classList.remove('on');
+                      if (musicToggle) musicToggle.classList.remove("on");
                   });
               }
 
-              // Trigger the hero section entrance animation
-              document.body.classList.add("go");
-
-              // Remove door overlay and unlock scrolling after animation
-              setTimeout(function () {
-                  doorOverlay.remove();
+              // Remove the gate after its 3-second opening animation.
+              setTimeout(() => {
+                  gate.classList.add("finished");
+                  gate.remove();
                   document.body.style.overflow = "auto";
                   document.body.style.overflowX = "hidden";
-              }, 2100);
+              }, 3100);
           }
 
-          if (openButton) {
-              openButton.addEventListener("click", openWeddingInvitation);
-              openButton.addEventListener("keydown", e => {
-                  if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      openWeddingInvitation();
-                  }
-              });
+          if (openGateButton) {
+              openGateButton.addEventListener("click", () => openGate(true));
           }
 
+          // Automatically begin opening after 3 seconds.
+          setTimeout(() => openGate(false), 3000);
 
-          // Letter-by-letter names (works with whatever names are filled in later)
+
           (function () {
               const h = document.querySelector('.hero h1'); if (!h) return;
               h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
