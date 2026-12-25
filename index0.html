@@ -2375,10 +2375,79 @@
     .lightbox-content.has-img { background-size: contain; background-repeat: no-repeat; background-position: center; background-color: transparent; }
     .venue-info a:not(.gold-button) { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
+    /* 9. Invitation scroll: printed ivory card, maroon arch, gold-foil names */
+    .scroll { background: radial-gradient(ellipse at 50% 0%, rgba(217, 178, 92, .22), transparent 60%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='%23b8893a' stroke-opacity='.17' stroke-width='1.2'%3E%3Cpath d='M22 10c14 10 16 30 4 44-8 9-20 6-20-6 0-9 8-13 14-9 5 3 3 10-2 10'/%3E%3Cpath d='M68 46c12 10 14 28 3 40-7 8-18 5-18-5 0-8 7-12 12-8 4 3 3 9-2 9'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 90px 90px repeat, linear-gradient(90deg, #e8d6ae 0%, #fbf3de 9%, #fffaf0 50%, #fbf3de 91%, #e8d6ae 100%); border-color: #b8893a; }
+    .scroll.visible { max-height: 3200px; padding: 54px 36px 58px; }
+    .scroll-roller { background: linear-gradient(180deg, #2b0a12 0%, #6d1f2f 24%, #9b3a4b 44%, #561522 76%, #220810 100%); }
+    .scroll-inner-border { padding: 36px 22px 30px; border: 2px solid #b8893a; outline: 1px solid rgba(184, 137, 58, .5); outline-offset: -8px;
+      background:
+        radial-gradient(circle at 0 0, transparent 0 15px, #b8893a 15px 16px, transparent 16px 24px, #b8893a 24px 25px, transparent 25px) 0 0 / 46px 46px no-repeat,
+        radial-gradient(circle at 100% 0, transparent 0 15px, #b8893a 15px 16px, transparent 16px 24px, #b8893a 24px 25px, transparent 25px) 100% 0 / 46px 46px no-repeat,
+        radial-gradient(circle at 0 100%, transparent 0 15px, #b8893a 15px 16px, transparent 16px 24px, #b8893a 24px 25px, transparent 25px) 0 100% / 46px 46px no-repeat,
+        radial-gradient(circle at 100% 100%, transparent 0 15px, #b8893a 15px 16px, transparent 16px 24px, #b8893a 24px 25px, transparent 25px) 100% 100% / 46px 46px no-repeat; }
+    .scroll .inv-shloka { margin: 0 0 16px; font: 600 1.1rem/1.4 "Noto Serif Devanagari", serif; letter-spacing: .04em; color: #9a6b22; }
+    .scroll .inv-arch { width: min(100%, 320px); margin: 4px auto 24px; padding: 48px 18px 24px; text-align: center; border-radius: 160px 160px 6px 6px;
+      background: radial-gradient(circle at 50% 0%, #8a2f40, #4a1220 75%); border: 2px solid #d9b25c;
+      box-shadow: inset 0 0 0 5px #4a1220, inset 0 0 0 6px rgba(230, 199, 126, .7), 0 10px 22px rgba(74, 18, 32, .3); }
+    .scroll .inv-title, .scroll .inv-name { background: linear-gradient(100deg, #7c561a 0%, #b8862c 30%, #dcb65e 50%, #b07d24 70%, #6e4a14 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+    .scroll .inv-title { margin: 0; font: 600 2rem/1.35 "Noto Serif Devanagari", "Cormorant Garamond", serif; }
+    .scroll .inv-sub { display: block; margin-top: 8px; font: 500 .7rem "DM Sans", sans-serif; letter-spacing: .34em; text-transform: uppercase; color: #f1dfb4; }
+    .scroll .inv-lead { font-style: italic; color: #6b4d2c; }
+    .scroll .inv-host { margin: 6px 0; font: 600 1.45rem/1.3 "Cormorant Garamond", serif; color: #6d1f2f; }
+    .scroll .inv-small { font-size: 1.08rem; line-height: 1.7; color: #5b4330; }
+    .scroll .inv-small strong { color: #6d1f2f; font-size: 1.25rem; }
+    .scroll .inv-name { margin: 6px 0 0; font: italic 500 clamp(3.1rem, 15vw, 4.4rem)/1.05 "Cormorant Garamond", serif; filter: drop-shadow(0 1px 0 #fff9); }
+    .scroll .inv-surname { margin: 2px 0 0; font: 600 .8rem "DM Sans", sans-serif; letter-spacing: .42em; text-transform: uppercase; color: #7a1f2d; }
+    .scroll .inv-and { display: flex; align-items: center; gap: 14px; margin: 16px 0 10px; font: italic 500 1.35rem "Cormorant Garamond", serif; color: #9a6b22; }
+    .scroll .inv-and::before, .scroll .inv-and::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #b8893a); }
+    .scroll .inv-and::after { transform: scaleX(-1); }
+    .scroll .inv-date { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; margin: 26px 0 14px; padding: 14px 0; border-top: 1px solid #b8893a; border-bottom: 1px solid #b8893a; }
+    .scroll .inv-date .d-l, .scroll .inv-date .d-r { font: 600 .74rem/1.7 "DM Sans", sans-serif; letter-spacing: .26em; text-transform: uppercase; color: #8a5f1c; }
+    .scroll .inv-date .d-l { text-align: right; }
+    .scroll .inv-date .d-r { text-align: left; }
+    .scroll .inv-date .d-n { padding: 0 16px; font: 600 4.2rem/1 "Cormorant Garamond", serif; color: #6d1f2f; border-left: 1px solid #b8893a; border-right: 1px solid #b8893a; }
+    .scroll .inv-venue { margin-top: 8px; font-size: 1.1rem; line-height: 1.6; }
+    .scroll .inv-venue br { display: none; }
+    .scroll .inv-venue strong { display: block; font-size: 1.45rem; color: #6d1f2f; }
+    .scroll .inv-sign { margin-top: 10px; font-style: italic; color: #7a5a36; }
+    .scroll .inv-sign strong { display: block; margin-top: 4px; font-style: normal; font-size: 1.5rem; color: #6d1f2f; }
+
+    /* 10. Doors: crest, marigold toran, diyas, readable button */
+    .gate-toran { position: absolute; left: 0; right: 0; top: 0; height: 50px; z-index: 6; pointer-events: none; filter: drop-shadow(0 3px 3px rgba(80, 30, 10, .35));
+      background: radial-gradient(circle at 50% 30%, #ffd45a 0 4px, #f6a21a 5px 9px, #c4660c 10px 11px, transparent 12px) 0 0 / 26px 26px repeat-x,
+                  radial-gradient(circle at 50% 30%, #ffd45a 0 4px, #f6a21a 5px 9px, #c4660c 10px 11px, transparent 12px) 13px 17px / 26px 26px repeat-x; }
+    .gate-crest { position: absolute; left: 50%; top: 44%; z-index: 6; width: 148px; height: 148px; display: grid; place-content: center; justify-items: center; gap: 2px; text-align: center; border-radius: 50%; color: #f6dfa5;
+      background: radial-gradient(circle at 35% 28%, #8a2f40, #4a1220 78%); border: 2px solid #e6c77e;
+      box-shadow: inset 0 0 0 5px #4a1220, inset 0 0 0 6px rgba(230, 199, 126, .65), 0 14px 32px rgba(0, 0, 0, .45);
+      transform: translate(-50%, -50%); transition: opacity .8s ease, transform 1.6s var(--ease-out); }
+    .gate-crest::before { content: ""; position: absolute; inset: -12px; border-radius: 50%; border: 1px dashed rgba(230, 199, 126, .85); animation: crestSpin 40s linear infinite; }
+    .gate-crest .gc-top { font: 600 .8rem "Noto Serif Devanagari", serif; color: #e6c77e; }
+    .gate-crest .gc-mono { font: 600 2.2rem/1 "Cormorant Garamond", serif; color: #f6e2a4; }
+    .gate-crest .gc-mono i { font-style: italic; font-size: 1.3rem; color: #e6c77e; }
+    .gate-crest .gc-date { font: 500 .6rem "DM Sans", sans-serif; letter-spacing: .22em; color: #f1dfb4; }
+    @keyframes crestSpin { to { transform: rotate(360deg); } }
+    .gate-diya { position: absolute; bottom: 30px; z-index: 6; font-size: 30px; line-height: 1; pointer-events: none; text-shadow: 0 0 14px #ffb347, 0 0 30px #ff8a00; animation: diyaFlicker 2.2s ease-in-out infinite alternate; transition: opacity .6s ease; }
+    .gate-diya.left { left: calc(50% - 150px); }
+    .gate-diya.right { right: calc(50% - 150px); animation-delay: .9s; }
+    @keyframes diyaFlicker { from { opacity: .75; } to { opacity: 1; } }
+    .gate-container.open .gate-toran, .gate-container.open .gate-diya { opacity: 0; transition: opacity .8s ease; }
+    .gate-container.open .gate-crest { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+    .open-btn { padding: 13px 28px; border-radius: 999px; color: #f6dfa5; font-family: "DM Sans", Arial, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 4px; background: linear-gradient(180deg, #7a2434, #4a1220); border: 1px solid #e6c77e; box-shadow: 0 8px 20px rgba(0, 0, 0, .35); animation: openPulse 2.2s ease-out infinite; }
+    @keyframes openPulse { 0% { box-shadow: 0 8px 20px rgba(0, 0, 0, .35), 0 0 0 0 rgba(230, 199, 126, .55); } 100% { box-shadow: 0 8px 20px rgba(0, 0, 0, .35), 0 0 0 18px rgba(230, 199, 126, 0); } }
+
     /* ---- ONE mobile block ---- */
     @media (max-width: 760px) {
       .hero { padding-bottom: 110px; }
       .elephant { width: 4.8rem; bottom: 9.5%; }
+      .scroll.visible { padding: 40px 14px 44px; }
+      .scroll-inner-border { padding: 30px 14px 26px; }
+      .scroll .inv-title { font-size: 1.7rem; }
+      .scroll .inv-date .d-n { font-size: 3.4rem; padding: 0 12px; }
+      .gate-crest { width: 124px; height: 124px; top: 43%; }
+      .gate-crest .gc-mono { font-size: 1.8rem; }
+      .gate-diya.left { left: calc(50% - 130px); }
+      .gate-diya.right { right: calc(50% - 130px); }
+
       .gallery-item:nth-child(9) { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
       .garlands i { width: 16px; background-size: 16px 16px; max-height: 16vh; }
       .garlands i:nth-child(3n+2), .garlands i:nth-child(3n) { display: none; }
@@ -2391,6 +2460,7 @@
       .hero h1 .ltr { opacity: 1; transform: none; filter: none; animation: none !important; }
       .garlands i { opacity: 1; animation: none !important; }
       .dgr { transition: none !important; }
+      .gate-crest::before, .gate-diya, .open-btn { animation: none; }
     }
   </style>
 </head>
@@ -2498,21 +2568,30 @@
         <div class="scroll-roller top" aria-hidden="true"></div>
         <article class="scroll" id="scroll">
           <div class="scroll-inner-border">
-            <h3>शुभ विवाह निमंत्रण</h3>
+            <p class="inv-shloka">॥ श्री गणेशाय नमः ॥</p>
+            <div class="inv-arch">
+              <h3 class="inv-title">शुभ विवाह निमंत्रण</h3>
+              <span class="inv-sub">Wedding Invitation</span>
+            </div>
+            <p class="inv-lead">With immense joy and the blessings of the Almighty,</p>
+            <p class="inv-host">Narayan Dewangan &amp; Pushpkiran Dewangan</p>
+            <p class="inv-small">request the honour of your gracious presence at the wedding celebration of their beloved daughter</p>
+            <h3 class="inv-name">Kalpana</h3>
+            <p class="inv-surname">Dewangan</p>
+            <p class="inv-and">with</p>
+            <h3 class="inv-name">Rupal</h3>
+            <p class="inv-surname">Dewangan</p>
+            <p class="inv-small">beloved son of<br><strong>Jageshwar Dewangan &amp; Kiran Dewangan</strong></p>
+            <p class="inv-small">As two hearts unite and two families become one, your presence will make this celebration truly memorable.</p>
+            <div class="inv-date" role="group" aria-label="Sunday, 31 January 2027">
+              <span class="d-l">Sunday</span><b class="d-n">31</b><span class="d-r">January<br>2027</span>
+            </div>
+            <p class="inv-venue"><strong>Vasu Resort</strong><br>Korba Road, Bagbudwa, Sakti, Chhattisgarh</p>
             <div class="ornament">❋ ✧ ❋</div>
-            <p>With immense joy and the blessings of the Almighty,</p>
-            <p><strong>Narayan Dewangan &amp; Pushpkiran Dewangan</strong> request the honour of your gracious presence<br>at the wedding celebration of their beloved daughter</p>
-            <h3 style="font-size:2.6rem;margin:6px 0">Kalpana Dewangan</h3>
-            <p>with</p>
-            <h3 style="font-size:2.6rem;margin:6px 0">Rupal Dewangan</h3>
-            <p>beloved son of <strong>Jageshwar Dewangan &amp; Kiran Dewangan</strong>.</p>
-            <p>As two hearts unite and two families become one,<br>your presence will make this celebration truly memorable.</p>
-            <p><strong>Sunday, 31 January 2027</strong><br>Sakti, Chhattisgarh</p>
-            <p>Venue: <strong>Vasu Resort</strong><br>Korba Road, Bagbudwa, Sakti</p>
-            <div class="ornament">With love &amp; warm regards</div>
-            <p><strong>The Dewangan Families</strong></p>
+            <p class="inv-sign">With love &amp; warm regards<strong>The Dewangan Families</strong></p>
           </div>
-        </article>
+        
+</article>
         <div class="scroll-roller bottom" aria-hidden="true"></div>
 
         <!-- HANGING ROPE TRIGGER -->
@@ -2886,6 +2965,14 @@
         alt=""
         aria-hidden="true"
       >
+      <div class="gate-toran" aria-hidden="true"></div>
+      <div class="gate-crest" aria-hidden="true">
+        <span class="gc-top">शुभ विवाह</span>
+        <span class="gc-mono">K <i>&amp;</i> R</span>
+        <span class="gc-date">31 · 01 · 2027</span>
+      </div>
+      <span class="gate-diya left" aria-hidden="true">🪔</span>
+      <span class="gate-diya right" aria-hidden="true">🪔</span>
     </div>
 
     <button class="open-btn" id="openGateButton" type="button">
@@ -3221,17 +3308,54 @@
           const musicToggle = document.getElementById("musicToggle");
           if (bgMusic) bgMusic.volume = 0.5;
 
+          // Music: remembers your choice, resumes from the same spot after a reload,
+          // and starts on the first tap if the browser blocks autoplay.
+          let wantMusic = true, gestureArmed = false;
+          try { wantMusic = localStorage.getItem('weddingMusic') !== 'off'; } catch (e) {}
+          const setMusicUI = on => { if (musicToggle) musicToggle.classList.toggle('on', on); };
+          if (bgMusic) {
+              try {
+                  const t = parseFloat(sessionStorage.getItem('weddingMusicT'));
+                  if (t > 0) {
+                      const seek = () => { try { bgMusic.currentTime = t; } catch (e) {} };
+                      if (bgMusic.readyState >= 1) seek(); else bgMusic.addEventListener('loadedmetadata', seek, { once: true });
+                  }
+              } catch (e) {}
+              let lastSave = 0;
+              const saveTime = () => { try { sessionStorage.setItem('weddingMusicT', bgMusic.currentTime); } catch (e) {} };
+              bgMusic.addEventListener('timeupdate', () => { const n = Date.now(); if (n - lastSave > 1000) { lastSave = n; saveTime(); } });
+              window.addEventListener('pagehide', saveTime);
+          }
+          function armMusicGesture() {
+              if (gestureArmed) return;
+              gestureArmed = true;
+              const evs = ['pointerup', 'touchend', 'click', 'keydown'];
+              const go = e => {
+                  if (e.target && e.target.closest && e.target.closest('#musicToggle')) return;
+                  evs.forEach(n => document.removeEventListener(n, go, true));
+                  gestureArmed = false;
+                  startMusic();
+              };
+              evs.forEach(n => document.addEventListener(n, go, true));
+          }
+          function startMusic() {
+              if (!bgMusic || !wantMusic) return;
+              bgMusic.play().then(() => setMusicUI(true)).catch(() => { setMusicUI(false); armMusicGesture(); });
+          }
           if (musicToggle && bgMusic) {
-              musicToggle.addEventListener("click", () => {
+              musicToggle.addEventListener('click', () => {
                   if (bgMusic.paused) {
-                      bgMusic.play();
-                      musicToggle.classList.add('on');
+                      wantMusic = true;
+                      try { localStorage.removeItem('weddingMusic'); } catch (e) {}
+                      bgMusic.play().then(() => setMusicUI(true)).catch(() => {});
                   } else {
-                      bgMusic.pause();
-                      musicToggle.classList.remove('on');
+                      wantMusic = false;
+                      try { localStorage.setItem('weddingMusic', 'off'); } catch (e) {}
+                      bgMusic.pause(); setMusicUI(false);
                   }
               });
           }
+          startMusic();
 
           // New 3D gate opening logic
           const gate = document.getElementById("gate");
@@ -3272,15 +3396,7 @@
               // Start the invitation's existing hero entrance animation.
               document.body.classList.add("go");
 
-              // Browsers allow audio playback after a user click, not reliably
-              // after an automatic timer. Keep music available on manual opening.
-              if (fromUser && bgMusic) {
-                  bgMusic.play().then(() => {
-                      if (musicToggle) musicToggle.classList.add("on");
-                  }).catch(() => {
-                      if (musicToggle) musicToggle.classList.remove("on");
-                  });
-              }
+              startMusic();   // plays now if allowed, otherwise on the first tap
 
               // The gate panels take 3 seconds to open. Keep page scrolling
               // locked until that animation has fully finished.
