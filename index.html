@@ -1475,7 +1475,7 @@
       }
 
       .story-photo {
-        height: 160px;
+        height: 40vh;
       }
 
       .function-card {
@@ -1583,25 +1583,25 @@
     .ph1,
     .gallery-item.ph1,
     .lightbox-content.ph1 {
-      background: url("https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80") center 25%/cover no-repeat;
+      background: url("./img/L2.webp") 25% / cover no-repeat;
     }
 
     .ph2,
     .gallery-item.ph2,
     .lightbox-content.ph2 {
-      background: url("https://images.unsplash.com/photo-1610173827002-62c0f1f05d04?auto=format&fit=crop&w=900&q=80") center 25%/cover no-repeat;
+      background: url("./img/L9.webp") 25% / cover no-repeat;
     }
 
     .ph3,
     .gallery-item.ph3,
     .lightbox-content.ph3 {
-      background: url("https://images.unsplash.com/photo-1595407753234-0882f1e77954?auto=format&fit=crop&w=900&q=80") center 30%/cover no-repeat;
+        background: url("./img/T6.webp") center / cover no-repeat;
     }
 
     .ph4,
     .gallery-item.ph4,
     .lightbox-content.ph4 {
-      background: url("https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=900&q=80") center/cover no-repeat;
+      background: url("./img/D1.webp") center / cover no-repeat;
     }
 
     .ph5,
@@ -2152,16 +2152,13 @@
       background: transparent;
       z-index: 99999;
       overflow: hidden;
-      transition: opacity 1.2s ease;
+      transition: opacity 0.6s ease;
     }
 
+    /* Smoothly fade away the complete gate after opening */
     .gate-container.opened {
-      pointer-events: none;
-    }
-
-    .gate-container.scrolling {
-      opacity: 0;
-      pointer-events: none;
+        opacity: 0;
+        pointer-events: none;
     }
 
     .gate-frame {
@@ -3374,27 +3371,20 @@
           let pageUnlocked = false;
 
           function unlockPageAfterGateOpens() {
-              if (pageUnlocked) return;
-              pageUnlocked = true;
+            if (pageUnlocked) return;
+            pageUnlocked = true;
 
-              // Unlock the document only after the gate panels finish opening.
-              document.documentElement.classList.add("page-unlocked");
-              document.body.classList.add("page-unlocked");
-              gate.classList.add("opened");
+            // Unlock the document after the gate panels finish opening.
+            document.documentElement.classList.add("page-unlocked");
+            document.body.classList.add("page-unlocked");
 
-              // Keep the decorative frame fixed in place until the visitor
-              // begins scrolling the invitation for the first time.
-              const fadeFrameOnFirstScroll = () => {
-                  if (window.scrollY <= 0) return;
+            // Automatically fade away the complete gate.
+            gate.classList.add("opened");
 
-                  gate.classList.add("scrolling");
-                  window.removeEventListener("scroll", fadeFrameOnFirstScroll);
-
-                  // Remove the overlay only after its fade-out has completed.
-                  window.setTimeout(() => gate.remove(), 1250);
-              };
-
-              window.addEventListener("scroll", fadeFrameOnFirstScroll, { passive: true });
+            // Remove the gate after the fade-out animation finishes.
+            window.setTimeout(() => {
+                gate.remove();
+            }, 1300);
           }
 
           function openGate(fromUser = false) {
